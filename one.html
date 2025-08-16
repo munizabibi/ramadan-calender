@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramadan Countdown 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div>
+    <h1>🌙 Ramadan Countdown 2026 🌙</h1>
+    <div class="countdown">
+      <div class="time-box">
+        <span id="days">00</span> Days
+      </div>
+      <div class="time-box">
+        <span id="hours">00</span> Hours
+      </div>
+      <div class="time-box">
+        <span id="minutes">00</span> Minutes
+      </div>
+      <div class="time-box">
+        <span id="seconds">00</span> Seconds
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Next Ramadan (approx. 26 Feb 2026 - depends on moon sighting)
+    const ramadanDate = new Date("Feb 26, 2026 00:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = ramadanDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    }
+
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>

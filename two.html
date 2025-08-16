@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramadan Countdown</title>
+  <style>
+    body {
+      background-color: #1a1a40; /* dark background */
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 100px;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00ffcc; }
+      to { text-shadow: 0 0 25px #ffcc00; }
+    }
+
+    .countdown {
+      font-size: 1.5em;
+      margin-top: 30px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌙 Ramadan 2026 Countdown 🌙</h1>
+  <div class="countdown" id="countdown"></div>
+
+  <script>
+    // Ramadan 2026 (approximate date: 26 Feb 2026)
+    let ramadanDate = new Date("Feb 26, 2026 00:00:00").getTime();
+
+    function updateCountdown() {
+      let now = new Date().getTime();
+      let diff = ramadanDate - now;
+
+      let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      let hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      let minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      let seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").innerHTML =
+        days + " Days " + hours + " Hours " + minutes + " Minutes " + seconds + " Seconds ";
+    }
+
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
